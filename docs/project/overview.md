@@ -13,6 +13,7 @@ read_when:
 ## 项目名片
 
 - **项目名称**：`managit`（CLI 二进制 `managit`，可选短别名 `mana`；Skill 唤起词 `managit` / `mana`）
+- **代码仓库**：`https://github.com/AMindFlow/managit`（GitHub Public）
 - **项目类型**：`zero-dependency project governance Rust CLI and agent skill repository`
 - **核心简介**：Provide a single static Rust CLI and companion agent skill combining embedded zh/en governance templates, interactive setup wizard, kickoff Roadmap planning, dimension-based SDD specs, dual-path handoff, configurable PR review & three-tier Merge Policy fallback, zero-Python `managit check` drift validation, and opt-in `managit remote setup`.
 

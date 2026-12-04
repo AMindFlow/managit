@@ -1,12 +1,14 @@
 # managit
 
+English | [简体中文](README.zh-CN.md)
+
 Zero-dependency Rust project governance CLI (`managit`, optional alias `mana`) and companion Agent Skills (`skills/managit/` + thin alias `skills/mana/`).
 
 `managit` initializes and validates governed GitHub Flow + SDD repositories with English root `AGENTS.md`, built-in `en` / `zh` documentation templates (plus agent-assisted localization for other languages), clean template-first `roadmap.md`, dual-path cross-session handoffs, configurable PR review & three-tier `Merge Policy` fallback, zero-Python `managit check`, and opt-in `managit remote setup`.
 
 ## Quick Install (CLI + Agent Skills)
 
-> **Note for forks / custom releases**: Replace `MANAGIT_REPO=managit/managit` below with the actual GitHub `<owner>/<repo>` hosting releases.
+> **Note for forks / custom releases**: Override `MANAGIT_REPO=AMindFlow/managit` when installing from a fork or custom release mirror.
 
 ### Option A: From GitHub Releases (Zero Rust / Zero Python)
 
@@ -14,12 +16,12 @@ Install the prebuilt static binary (`managit` + safe `mana` alias, SHA256-verifi
 
 ```bash
 # macOS / Linux (installs to ~/.local/bin by default)
-curl -fsSL https://github.com/managit/managit/releases/latest/download/install.sh | sh
+curl -fsSL https://github.com/AMindFlow/managit/releases/latest/download/install.sh | sh
 ```
 
 ```powershell
 # Windows PowerShell (installs managit.exe + mana.cmd to %USERPROFILE%\.local\bin)
-irm https://github.com/managit/managit/releases/latest/download/install.ps1 | iex
+irm https://github.com/AMindFlow/managit/releases/latest/download/install.ps1 | iex
 ```
 
 Install the Agent Skills (`managit` and `/mana` / `$mana` alias) from the same release:
@@ -27,7 +29,7 @@ Install the Agent Skills (`managit` and `/mana` / `$mana` alias) from the same r
 ```bash
 # Codex / cross-agent shared path (~/.agents/skills)
 mkdir -p ~/.agents/skills
-curl -fsSL https://github.com/managit/managit/releases/latest/download/managit-skill.tar.gz \
+curl -fsSL https://github.com/AMindFlow/managit/releases/latest/download/managit-skill.tar.gz \
   | tar -xz -C ~/.agents/skills
 ```
 
@@ -105,7 +107,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: managit/managit@v0
+      - uses: AMindFlow/managit@v0
 ```
 
 ## Repository Structure & Canonical Docs

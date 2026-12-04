@@ -18,7 +18,7 @@ read_when:
 | --- | --- | --- | --- | --- |
 | Phase 1（Python 原型基线） | 建立原 `init-proj` 仓库、单源模板、`project-init` Skill 与 `check_docs.py` | 双目录文档校验、源码与打包模式初始化通过 | `PI-001` ~ `PI-007`（[superseded/project-init.md](../specs/superseded/project-init.md)） | 已完成（已演进替换） |
 | Phase 2（`managit` Rust CLI 重构与去依赖） | 更名 `managit`，用零外部依赖 Rust 完整替代 Python 脚本，内置 `zh`/`en` 模板与行内交互向导，落地两段式门禁、三层 `Merge Policy`、`remote probe`/`setup`、单仓 CI/CD + `action.yml` 与 `tests/` | `cargo fmt`、`cargo clippy -D warnings`、`cargo test`、`cargo run -- check --exclude project-template` 与独立静态审查全部通过 | `MG-001` ~ `MG-008`（[managit.md](../specs/official/managit.md)） | 已完成 |
-| Phase 3（发布分发与真实项目 Dogfooding） | 推送至 GitHub 远端并发布首个 `v0.1.0` 跨平台 Release，验证 `install.sh` / `action.yml` / `skills/managit` 在真实新项目端到端落地 | 至少 1 个真实新项目完成 `managit` 初始化、CI `action.yml` 运行与 Phase 0 Roadmap 设计 | 待立项补充 | 待规划 |
+| Phase 3（发布分发与真实项目 Dogfooding） | 在 `AMindFlow/managit` 发布首个 `v0.1.0` 跨平台 Release，验证 `install.sh` / `action.yml` / `skills/managit` 在真实新项目端到端落地 | 至少 1 个真实新项目完成 `managit` 初始化、CI `action.yml` 运行与 Phase 0 Roadmap 设计 | 待立项补充 | 待规划 |
 
 ## 当前聚焦阶段
 
@@ -28,5 +28,5 @@ read_when:
 
 ## 未决规划决策
 
-- 本仓库正式 GitHub `owner/repo` 名称与首个 `v0.1.0` 发版时机（`README.md`、`install/{install.sh,install.ps1}` 与 `src/remote.rs` 中默认仓库占位 `managit/managit` 待配置远端时同步确认）。
+- 首个 `v0.1.0` 跨平台 Release 发版时机与 `AMindFlow/managit` 远端分支保护 / Merge Queue 启用策略。
 - 是否在 Phase 3 同步发布至 `crates.io` 或维护独立 Homebrew Tap。
