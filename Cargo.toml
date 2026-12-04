@@ -1,0 +1,15 @@
+[package]
+name = "managit"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.75"
+description = "Zero-dependency project governance CLI and agent skill companion (init, docs drift check, remote setup)."
+license = "MIT"
+
+[[bin]]
+name = "managit"
+path = "src/main.rs"
+
+[lib]
+name = "managit"
+path = "src/lib.rs"

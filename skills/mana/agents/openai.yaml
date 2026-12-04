@@ -1,0 +1,4 @@
+interface:
+  display_name: "mana (managit alias)"
+  short_description: "Short alias for the managit project governance skill (/mana, $mana)"
+  default_prompt: "Immediately load and follow the canonical `managit` skill (../managit/SKILL.md) for all inputs, CLI execution, verification, and safety rules."

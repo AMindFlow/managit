@@ -1,0 +1,109 @@
+name: "managit docs check"
+description: "Download prebuilt managit release binary, verify SHA256, and run `managit check` with zero Python dependency."
+
+inputs:
+  version:
+    description: "Release tag to download (e.g. v0.1.0 or latest)"
+    required: false
+    default: "latest"
+  root:
+    description: "Repository root directory to check"
+    required: false
+    default: "."
+  exclude:
+    description: "Comma-separated relative paths under root to exclude"
+    required: false
+    default: ""
+  repository:
+    description: "GitHub repository hosting managit releases (owner/repo)"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Download and run prebuilt managit
+      shell: bash
+      env:
+        MANAGIT_VERSION: ${{ inputs.version }}
+        MANAGIT_ROOT: ${{ inputs.root }}
+        MANAGIT_EXCLUDE: ${{ inputs.exclude }}
+        MANAGIT_REPO: ${{ inputs.repository || github.action_repository }}
+      run: |
+        set -euo pipefail
+
+        if [ -z "$MANAGIT_REPO" ]; then
+          echo "MANAGIT_REPO is empty; pass inputs.repository when invoking action locally." >&2
+          exit 1
+        fi
+
+        os="$(uname -s)"
+        arch="$(uname -m)"
+        is_windows=0
+        case "$os-$arch" in
+          Linux-x86_64) target="x86_64-unknown-linux-musl"; archive="managit-${target}.tar.gz" ;;
+          Linux-aarch64|Linux-arm64) target="aarch64-unknown-linux-musl"; archive="managit-${target}.tar.gz" ;;
+          Darwin-arm64) target="aarch64-apple-darwin"; archive="managit-${target}.tar.gz" ;;
+          Darwin-x86_64) target="x86_64-apple-darwin"; archive="managit-${target}.tar.gz" ;;
+          MINGW*-x86_64|MSYS*-x86_64|CYGWIN*-x86_64)
+            target="x86_64-pc-windows-msvc"
+            archive="managit-${target}.zip"
+            is_windows=1
+            ;;
+          *)
+            echo "Unsupported runner platform: $os-$arch" >&2
+            exit 1
+            ;;
+        esac
+
+        if [ "$MANAGIT_VERSION" = "latest" ]; then
+          base_url="https://github.com/${MANAGIT_REPO}/releases/latest/download"
+        else
+          base_url="https://github.com/${MANAGIT_REPO}/releases/download/${MANAGIT_VERSION}"
+        fi
+
+        tmp_dir="$(mktemp -d)"
+        trap 'rm -rf "$tmp_dir"' EXIT
+
+        curl -fsSL "${base_url}/${archive}" -o "${tmp_dir}/${archive}"
+        curl -fsSL "${base_url}/SHA256SUMS" -o "${tmp_dir}/SHA256SUMS"
+
+        expected="$(awk -v f="$archive" '{ name=$2; sub(/^\*/, "", name); if (name == f) { print $1; exit } }' "${tmp_dir}/SHA256SUMS")"
+        if [ -z "$expected" ]; then
+          echo "Checksum entry missing for ${archive} in SHA256SUMS" >&2
+          exit 1
+        fi
+
+        if command -v sha256sum >/dev/null 2>&1; then
+          actual="$(sha256sum "${tmp_dir}/${archive}" | awk '{ print $1 }')"
+        else
+          actual="$(shasum -a 256 "${tmp_dir}/${archive}" | awk '{ print $1 }')"
+        fi
+
+        if [ "$expected" != "$actual" ]; then
+          echo "SHA256 mismatch for ${archive}: expected ${expected}, got ${actual}" >&2
+          exit 1
+        fi
+
+        if [ "$is_windows" -eq 1 ]; then
+          unzip -q "${tmp_dir}/${archive}" -d "$tmp_dir"
+          bin="${tmp_dir}/managit.exe"
+        else
+          tar -xzf "${tmp_dir}/${archive}" -C "$tmp_dir"
+          chmod +x "${tmp_dir}/managit"
+          bin="${tmp_dir}/managit"
+        fi
+
+        args=(check --root "$MANAGIT_ROOT")
+        if [ -n "$MANAGIT_EXCLUDE" ]; then
+          IFS=',' read -r -a excl_items <<< "$MANAGIT_EXCLUDE"
+          for item in "${excl_items[@]}"; do
+            trimmed="${item#"${item%%[![:space:]]*}"}"
+            trimmed="${trimmed%"${trimmed##*[![:space:]]}"}"
+            if [ -n "$trimmed" ]; then
+              args+=(--exclude "$trimmed")
+            fi
+          done
+        fi
+
+        "$bin" "${args[@]}"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "managit"
+  short_description: "Initialize and govern GitHub Flow + SDD projects with managit / mana CLI (zero-Python docs check, zh/en built-in, Merge Policy fallback, opt-in remote setup)"
+  default_prompt: "Use $managit (or mana) to collect human-confirmed project identity and optional preferences, run the managit CLI for built-in zh/en or agent-localized docs (keeping root AGENTS.md in English), verify with managit check, report bootstrap commit status on main, and only run managit remote setup if explicitly requested."
