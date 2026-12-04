@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 
-REPO="${MANAGIT_REPO:-managit/managit}"
+REPO="${MANAGIT_REPO:-AMindFlow/managit}"
 VERSION="${MANAGIT_VERSION:-latest}"
 INSTALL_DIR="${MANAGIT_INSTALL_DIR:-$HOME/.local/bin}"
 

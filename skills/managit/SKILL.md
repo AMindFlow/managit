@@ -21,7 +21,7 @@ Use the `managit` binary for deterministic generation, checking, and Git/remote 
 Before executing commands, check whether `managit` (or `mana`) is available in `PATH` (`command -v managit`).
 
 - If available: invoke `managit` directly.
-- If missing: do **not** silently download binaries without consent. Inform the user and provide the prebuilt GitHub Release installer (`curl -LsSf https://github.com/<owner>/managit/releases/latest/download/install.sh | sh`) or `cargo install --path .` (inside the `managit` source repo), and proceed after installation is confirmed.
+- If missing: do **not** silently download binaries without consent. Inform the user and provide the prebuilt GitHub Release installer (`curl -LsSf https://github.com/AMindFlow/managit/releases/latest/download/install.sh | sh`) or `cargo install --path .` (inside the `managit` source repo), and proceed after installation is confirmed.
 
 ## Inputs (`managit init`)
 

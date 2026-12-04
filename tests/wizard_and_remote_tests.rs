@@ -365,6 +365,7 @@ exit 1
     );
     let wf = fs::read_to_string(repo_mq.join(".github/workflows/docs-check.yml")).unwrap();
     assert!(wf.contains("merge_group:"), "{wf}");
+    assert!(wf.contains("uses: AMindFlow/managit@v0"), "{wf}");
 
     // Probe detects L1 when mock gh returns true.
     let probe_l1 = Command::new(bin())

@@ -6,7 +6,7 @@ try {
 } catch {
 }
 
-$Repo = if ($env:MANAGIT_REPO) { $env:MANAGIT_REPO } else { "managit/managit" }
+$Repo = if ($env:MANAGIT_REPO) { $env:MANAGIT_REPO } else { "AMindFlow/managit" }
 $Version = if ($env:MANAGIT_VERSION) { $env:MANAGIT_VERSION } else { "latest" }
 $InstallDir = if ($env:MANAGIT_INSTALL_DIR) { $env:MANAGIT_INSTALL_DIR } else { Join-Path $HOME ".local\bin" }
 

@@ -353,7 +353,7 @@ fn write_docs_check_workflow(target: &Path, include_merge_group: bool) -> Result
         "on:\n  pull_request:\n"
     };
     let content = format!(
-        "name: Docs Check\n\n{trigger}\npermissions:\n  contents: read\n\njobs:\n  docs-check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: managit/managit@v0\n"
+        "name: Docs Check\n\n{trigger}\npermissions:\n  contents: read\n\njobs:\n  docs-check:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - uses: AMindFlow/managit@v0\n"
     );
     fs::write(&wf_path, content)
         .map_err(|e| format!("Failed to write {}: {e}", wf_path.display()))?;
