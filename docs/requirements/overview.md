@@ -22,6 +22,7 @@ read_when:
 | `MG-006` | 两段式推送/合入门禁与三层可配置 `Merge Policy` 自动降级阶梯 | Phase 2 | 已生效 | 本地对话确认 | [managit.md](../specs/official/managit.md) | — |
 | `MG-007` | 显式 opt-in 远端探测（`remote probe`）与远端建仓/规则配置（`remote setup`） | Phase 2 | 已生效 | 本地对话确认 | [managit.md](../specs/official/managit.md) | — |
 | `MG-008` | `skills/managit/`（`managit` / `mana` 唤起）与单仓跨平台 Release CD / 安装脚本 | Phase 2 | 已生效 | 本地对话确认 | [managit.md](../specs/official/managit.md) | — |
+| `MG-009` | 本仓与内置双语模板的前端规范按需路由 | Phase 2 基线补充 | 已生效 | 本地对话确认 | [managit.md](../specs/official/managit.md#mg-009-前端规范按需加载) | — |
 
 ## 原始需求快照索引（`sources/`）
 

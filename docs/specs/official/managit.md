@@ -50,6 +50,12 @@
 - **来源** Phase 2（本地对话确认）
 - **验收** 检查 `skills/managit/`、`skills/mana/`、`.github/workflows/{ci,release}.yml`、`action.yml` 与 `install/{install.sh,install.ps1}` 完整存在，`managit check` 验证 `skills/mana/SKILL.md` 指向 `../managit/SKILL.md` 相对链接有效、`sh -n install/install.sh` 通过且 `skills/project-init/` 已清理。
 
+## MG-009 前端规范按需加载
+
+- **要求** 本仓与生成项目的英文根 `AGENTS.md` 分别路由通用[工程规范](../../.agent/conventions/engineering.md)与[前端规范](../../.agent/conventions/frontend.md)。前端规范仅匹配前端、Web / GUI、界面视觉设计、布局、交互或真实浏览器视觉验证任务。纯后端、CLI、数据库和非 UI 库任务沿通用工程路由按需加载。前端规范覆盖视觉约束、交互可用性、客户端与服务端信任边界及真实浏览器验收。
+- **来源** 本地对话确认（内置双语模板基线补充）。
+- **验收** `zh` 与 `en` 的 `managit init` 均生成本地化 `frontend.md`，生成的根 `AGENTS.md` 均有独立的工程和前端路由，两个生成项目的独立 `managit check` 均通过；本仓文档检查通过，三个前端文档均少于 60 行。
+
 ## 设计决定
 
 - **D-001 纯 Rust 标准库（零第三方 crate）**：以 `build.rs` 嵌入模板、手写轻量 CLI 解析与行内向导，保证离线编译 <2s、零供应链风险、跨平台静态二进制体积小且严格遵守 `dependency.md`。

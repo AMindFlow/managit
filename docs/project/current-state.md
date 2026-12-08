@@ -17,6 +17,7 @@ read_when:
 ## 阶段焦点
 
 - 保持 `managit` 单一零依赖 Rust 二进制、内置 `zh`/`en` 模板与 `skills/managit/` 契约的一致性。
+- 本仓与内置双语模板将[前端规范](../.agent/conventions/frontend.md)独立按需加载。生成项目的前端路由由 `zh` / `en` 初始化集成测试覆盖，契约见 [MG-009](../specs/official/managit.md#mg-009-前端规范按需加载)。
 - 已完成 `AMindFlow/managit` 公开仓建仓、中英双语 README 及仓内仓库地址同步；下一步推进首个 `v0.1.0` 跨平台 Release 并进行真实项目端到端验证。
 
 ## 未决决策与已知风险
