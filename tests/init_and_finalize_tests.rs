@@ -46,7 +46,7 @@ fn git_stdout(dir: &Path, args: &[&str]) -> String {
     String::from_utf8_lossy(&out.stdout).trim().to_string()
 }
 
-fn assert_frontend_convention_and_check(target: &Path, frontend_title: &str) {
+fn assert_frontend_convention_and_check(target: &Path, frontend_title: &str, hci_heading: &str) {
     let agents = fs::read_to_string(target.join("AGENTS.md")).unwrap();
     assert!(agents.lines().any(|line| line
         == "- Code, backend, or refactoring implementation: [engineering.md](docs/.agent/conventions/engineering.md)"));
@@ -61,6 +61,16 @@ fn assert_frontend_convention_and_check(target: &Path, frontend_title: &str) {
     let frontend = fs::read_to_string(&frontend_path)
         .unwrap_or_else(|err| panic!("could not read {}: {err}", frontend_path.display()));
     assert!(frontend.lines().any(|line| line == frontend_title));
+    assert!(
+        frontend.lines().any(|line| line == hci_heading),
+        "frontend.md should include the localized HCI heading {hci_heading}"
+    );
+    for principle in ["Hick", "Fitts", "Apple HIG", "Material 3"] {
+        assert!(
+            frontend.contains(principle),
+            "frontend.md should cover {principle}"
+        );
+    }
     assert!(
         frontend.lines().count() < 60,
         "frontend.md should stay concise (<60 lines), got {}",
@@ -137,7 +147,7 @@ fn zh_builtin_one_step_init_commits_cleanly_on_main() {
     assert!(roadmap.contains("<Phase N>"), "{roadmap}");
     assert!(!roadmap.contains("Phase 1（MVP）"), "{roadmap}");
 
-    assert_frontend_convention_and_check(&target, "# 前端实现规范");
+    assert_frontend_convention_and_check(&target, "# 前端实现规范", "## 人机交互与浏览体验哲学");
 
     let _ = fs::remove_dir_all(&target);
 }
@@ -180,7 +190,11 @@ fn en_builtin_one_step_init_commits_cleanly_on_main() {
     assert!(git_doc.contains("Pre-push Gate"));
     assert!(git_doc.contains("pr-update-and-merge"));
 
-    assert_frontend_convention_and_check(&target, "# Frontend Implementation Convention");
+    assert_frontend_convention_and_check(
+        &target,
+        "# Frontend Implementation Convention",
+        "## HCI & Browsing Experience Philosophy",
+    );
 
     let _ = fs::remove_dir_all(&target);
 }

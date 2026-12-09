@@ -1,5 +1,5 @@
 ---
-summary: 规范前端、Web 或 GUI 界面的视觉设计、交互可用性、客户端信任边界与真实界面验证。
+summary: 规范前端、Web 或 GUI 界面的视觉设计、HCI 与浏览体验、客户端信任边界和真实界面验证。
 read_when:
   - 设计或实现前端、Web 或 GUI 用户界面
   - 调整 Web 或其他图形界面的视觉样式、布局或交互流程
@@ -12,6 +12,27 @@ read_when:
 
 - 优先遵循用户明确的范围与视觉约束。简洁实用的工具界面应清晰克制，省去复杂动画与非必要装饰。
 - 视觉方向未指定时，编码前选定统一的空间布局模式和两到三个成熟的设计参考或原则。根据任务选择风格与色彩，避免默认采用单一厂商的冷灰风格。
+
+## 人机交互与浏览体验哲学
+
+### 画布优先与渐进呈现
+
+- 将视口的主要空间留给高频的浏览、扫读与阅读，让内容占据视觉主位，常用操作保持可见、就近可达。
+- 创建、编辑或配置等低频或临时操作，由清楚标示的按钮按需打开模态对话框、抽屉或弹出面板。避免内联表单长期占用浏览宽度。关闭后恢复原浏览位置，并将焦点移回触发控件。
+- 仅当核心任务要求一边编辑、一边查看实时输出或进行比对时，使用常驻并排分栏。
+
+### 主动应用经典 HCI 原则
+
+在布局设计与交互自验时，主动查阅并应用适合当前任务、平台与输入方式的成熟原则，把原则落实为可验证的界面决策。
+参考 [Apple HIG](https://developer.apple.com/design/human-interface-guidelines/layout)、[Material 3](https://m3.material.io/foundations/desktop/components)、
+[Norman《设计心理学》](https://www.nngroup.com/books/the-design-of-everyday-things/)、[Nielsen 可用性启发式](https://www.nngroup.com/articles/ten-usability-heuristics/)、
+[Tufte 的数据墨水原则](https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/)与 [Refactoring UI](https://refactoringui.com/)。
+
+- **希克定律（Hick）**。突出当前任务的关键选择，收起低频选项并减少界面装饰噪声，让用户更快作出选择。
+- **费茨定律（Fitts）**。让点击与触控目标清楚、足够大且有间距，操作就近放在其作用对象或使用位置。
+- **格式塔接近性与视觉节奏**。先用留白、对齐与排版层级表达分组，以一致的间距建立节奏，有必要时再加边框。
+- **优先识别**。用易扫读的标签、合理默认值与明确状态提示呈现可用操作和当前状态，减轻记忆负担。
+- **即时反馈**。立即确认已接收操作。耗时任务显示进行状态，随后明确呈现成功或失败。
 
 ## 交互与使用流程
 
