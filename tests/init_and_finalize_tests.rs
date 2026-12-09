@@ -46,7 +46,12 @@ fn git_stdout(dir: &Path, args: &[&str]) -> String {
     String::from_utf8_lossy(&out.stdout).trim().to_string()
 }
 
-fn assert_frontend_convention_and_check(target: &Path, frontend_title: &str, hci_heading: &str) {
+fn assert_frontend_convention_and_check(
+    target: &Path,
+    frontend_title: &str,
+    hci_heading: &str,
+    localized_phrases: &[&str],
+) {
     let agents = fs::read_to_string(target.join("AGENTS.md")).unwrap();
     assert!(agents.lines().any(|line| line
         == "- Code, backend, or refactoring implementation: [engineering.md](docs/.agent/conventions/engineering.md)"));
@@ -65,10 +70,33 @@ fn assert_frontend_convention_and_check(target: &Path, frontend_title: &str, hci
         frontend.lines().any(|line| line == hci_heading),
         "frontend.md should include the localized HCI heading {hci_heading}"
     );
-    for principle in ["Hick", "Fitts", "Apple HIG", "Material 3"] {
+    for principle in [
+        "Hick",
+        "Fitts",
+        "Gestalt",
+        "Recognition over Recall",
+        "Immediate Feedback",
+        "Return-to-Origin",
+        "Apple HIG",
+        "Liquid Glass",
+        "Material 3",
+        "Refactoring UI",
+        "WCAG 2.2",
+        "Stripe",
+        "Figma",
+        "Notion",
+        "Airtable",
+        "GitHub Primer",
+    ] {
         assert!(
             frontend.contains(principle),
             "frontend.md should cover {principle}"
+        );
+    }
+    for phrase in localized_phrases {
+        assert!(
+            frontend.contains(phrase),
+            "frontend.md should cover localized concept {phrase}"
         );
     }
     assert!(
@@ -147,7 +175,12 @@ fn zh_builtin_one_step_init_commits_cleanly_on_main() {
     assert!(roadmap.contains("<Phase N>"), "{roadmap}");
     assert!(!roadmap.contains("Phase 1（MVP）"), "{roadmap}");
 
-    assert_frontend_convention_and_check(&target, "# 前端实现规范", "## 人机交互与浏览体验哲学");
+    assert_frontend_convention_and_check(
+        &target,
+        "# 前端实现规范",
+        "## 人机交互与浏览体验哲学",
+        &["高频动作", "低频或临时动作", "保留原筛选", "创意且契合业务"],
+    );
 
     let _ = fs::remove_dir_all(&target);
 }
@@ -194,6 +227,12 @@ fn en_builtin_one_step_init_commits_cleanly_on_main() {
         &target,
         "# Frontend Implementation Convention",
         "## HCI & Browsing Experience Philosophy",
+        &[
+            "high-frequency actions",
+            "low-frequency or transient actions",
+            "preserving its active filters",
+            "creative, domain-fit",
+        ],
     );
 
     let _ = fs::remove_dir_all(&target);
