@@ -34,7 +34,8 @@ This repository uses frontmatter-based (`summary`, `read_when`) on-demand discov
 
 **Convention routing (preview frontmatter, load on match):**
 
-- Code, refactoring, or UI implementation: [engineering.md](docs/.agent/conventions/engineering.md)
+- Code, backend, or refactoring implementation: [engineering.md](docs/.agent/conventions/engineering.md)
+- Frontend, Web/GUI interface, or visual interaction implementation: [frontend.md](docs/.agent/conventions/frontend.md)
 - Testing methodology, oracles, fixtures, regressions: [tests.md](docs/.agent/conventions/tests.md)
 - Risk grading, verification gates, subagent isolation: [validation.md](docs/.agent/conventions/validation.md)
 - Git branches, commits, PRs, conflicts: [git.md](docs/.agent/conventions/git.md) (routes to [docs/workflow/git.md](docs/workflow/git.md))
@@ -71,7 +72,7 @@ More specific rules override general ones but never weaken higher-level safety, 
 - **Inspect before editing:** Read relevant files, types, schemas, and tests first. Never assume file state, symbol names, or SDK APIs from memory.
 - **Respect explicit bounds:** Follow user-specified limits or accepted risks without expanding scope or re-confirming.
 - **Honest verification:** Claim complete delivery only when all applicable acceptance criteria are satisfied and required verification has passed. Never claim verification from code reading, expected results, planned commands, or uninspected screenshots. Report unfinished work, placeholders, unresolved failures, or unrun checks honestly.
-- **On-demand domain rules:** Load [engineering.md](docs/.agent/conventions/engineering.md) for code/UI implementation, [tests.md](docs/.agent/conventions/tests.md) for testing methodology and integrity, [validation.md](docs/.agent/conventions/validation.md) for risk tiers and independent verification, and [docs.md](docs/.agent/conventions/docs.md) for documentation updates.
+- **On-demand domain rules:** Load [engineering.md](docs/.agent/conventions/engineering.md) for code implementation and [frontend.md](docs/.agent/conventions/frontend.md) only when frontend, Web, or GUI user interfaces are in scope. Load [tests.md](docs/.agent/conventions/tests.md) for testing methodology and integrity, [validation.md](docs/.agent/conventions/validation.md) for risk tiers and independent verification, and [docs.md](docs/.agent/conventions/docs.md) for documentation updates.
 
 ## Communication & Delivery
 

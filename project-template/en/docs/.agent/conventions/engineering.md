@@ -1,7 +1,7 @@
 ---
-summary: Enforces production engineering principles, root-cause fixes, trust boundaries, and minimal cleanup discipline across code and UI.
+summary: Guides production code, backend and core logic, shared modules, refactoring, root-cause fixes, and focused cleanup.
 read_when:
-  - Writing, modifying, or refactoring production code, shared modules, or user interfaces
+  - Writing, modifying, or refactoring production code, backend or core logic, or shared modules
   - Fixing bugs or weighing emergency mitigation versus root-cause repair
   - Deciding abstraction boundaries, input validation, defensive guards, or cleanup scope
 ---
@@ -21,7 +21,8 @@ read_when:
 - **Fail fast at trust boundaries**: validate untrusted inputs at system boundaries (user input, network, files, external APIs); trust established internal types, schemas, and contracts. Surface invariant violations explicitly at proper failure boundaries without silently coercing invalid states or panicking unnecessarily.
 - **Justify defensive logic**: add guards, fallbacks, or retries only for concrete, reachable failure paths; never weaken security checks, data integrity, or existing contracts.
 
-## Cleanup & UI
+## Cleanup
 
 - **In-scope cleanup only**: remove only code, files, or artifacts directly obsoleted by the current change; avoid opportunistic unrelated refactoring.
-- **Restrained UI copy**: avoid verbose helper text while preserving accessibility labels, status cues, action feedback, discoverability, and authorized visual exploration.
+
+For frontend, Web, or GUI interface work, load [frontend.md](frontend.md) for interface implementation guidance.

@@ -46,6 +46,83 @@ fn git_stdout(dir: &Path, args: &[&str]) -> String {
     String::from_utf8_lossy(&out.stdout).trim().to_string()
 }
 
+fn assert_frontend_convention_and_check(
+    target: &Path,
+    frontend_title: &str,
+    hci_heading: &str,
+    localized_phrases: &[&str],
+) {
+    let agents = fs::read_to_string(target.join("AGENTS.md")).unwrap();
+    assert!(agents.lines().any(|line| line
+        == "- Code, backend, or refactoring implementation: [engineering.md](docs/.agent/conventions/engineering.md)"));
+    assert!(agents.lines().any(|line| line
+        == "- Frontend, Web/GUI interface, or visual interaction implementation: [frontend.md](docs/.agent/conventions/frontend.md)"));
+    assert!(
+        agents.contains("only when user interfaces are in scope")
+            || agents.contains("only when frontend, Web, or GUI user interfaces are in scope")
+    );
+
+    let frontend_path = target.join("docs/.agent/conventions/frontend.md");
+    let frontend = fs::read_to_string(&frontend_path)
+        .unwrap_or_else(|err| panic!("could not read {}: {err}", frontend_path.display()));
+    assert!(frontend.lines().any(|line| line == frontend_title));
+    assert!(
+        frontend.lines().any(|line| line == hci_heading),
+        "frontend.md should include the localized HCI heading {hci_heading}"
+    );
+    for principle in [
+        "Hick",
+        "Fitts",
+        "Gestalt",
+        "Recognition over Recall",
+        "Immediate Feedback",
+        "Perceived Responsiveness",
+        "Doherty Threshold",
+        "Return-to-Origin",
+        "Apple HIG",
+        "Liquid Glass",
+        "Material 3",
+        "Refactoring UI",
+        "WCAG 2.2",
+        "Stripe",
+        "Figma",
+        "Notion",
+        "Airtable",
+        "GitHub Primer",
+    ] {
+        assert!(
+            frontend.contains(principle),
+            "frontend.md should cover {principle}"
+        );
+    }
+    for phrase in localized_phrases {
+        assert!(
+            frontend.contains(phrase),
+            "frontend.md should cover localized concept {phrase}"
+        );
+    }
+    assert!(
+        frontend.lines().count() < 60,
+        "frontend.md should stay concise (<60 lines), got {}",
+        frontend.lines().count()
+    );
+
+    let engineering_path = target.join("docs/.agent/conventions/engineering.md");
+    let engineering = fs::read_to_string(&engineering_path)
+        .unwrap_or_else(|err| panic!("could not read {}: {err}", engineering_path.display()));
+    let frontmatter = engineering.split("---").nth(1).unwrap_or("");
+    assert!(!frontmatter.contains("用户界面") && !frontmatter.contains("UI"));
+    assert!(engineering.contains("[frontend.md](frontend.md)"));
+
+    let check = run_managit(&["check", "--root", target.to_str().unwrap()]);
+    assert!(
+        check.status.success(),
+        "check failed:\nstdout:\n{}\nstderr:\n{}",
+        String::from_utf8_lossy(&check.stdout),
+        String::from_utf8_lossy(&check.stderr)
+    );
+}
+
 #[test]
 fn zh_builtin_one_step_init_commits_cleanly_on_main() {
     let target = temp_dir("zh_one_step");
@@ -100,6 +177,28 @@ fn zh_builtin_one_step_init_commits_cleanly_on_main() {
     assert!(roadmap.contains("<Phase N>"), "{roadmap}");
     assert!(!roadmap.contains("Phase 1（MVP）"), "{roadmap}");
 
+    assert_frontend_convention_and_check(
+        &target,
+        "# 前端实现规范",
+        "## 人机交互与浏览体验哲学",
+        &[
+            "高频动作",
+            "低频或临时动作",
+            "保留原筛选",
+            "创意且契合业务",
+            "感知响应与异步过渡哲学",
+            "旧画布僵死等待",
+            "冗余串行等待",
+        ],
+    );
+    let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    assert_eq!(
+        fs::read(repo_root.join("docs/.agent/conventions/frontend.md")).unwrap(),
+        fs::read(repo_root.join("project-template/zh/docs/.agent/conventions/frontend.md"))
+            .unwrap(),
+        "repo frontend.md must remain byte-identical to project-template/zh frontend.md"
+    );
+
     let _ = fs::remove_dir_all(&target);
 }
 
@@ -141,12 +240,19 @@ fn en_builtin_one_step_init_commits_cleanly_on_main() {
     assert!(git_doc.contains("Pre-push Gate"));
     assert!(git_doc.contains("pr-update-and-merge"));
 
-    // Standalone `managit check` passes on generated project.
-    let chk = run_managit(&["check", "--root", target.to_str().unwrap()]);
-    assert!(
-        chk.status.success(),
-        "check failed: {}",
-        String::from_utf8_lossy(&chk.stdout)
+    assert_frontend_convention_and_check(
+        &target,
+        "# Frontend Implementation Convention",
+        "## HCI & Browsing Experience Philosophy",
+        &[
+            "high-frequency actions",
+            "low-frequency or transient actions",
+            "preserving its active filters",
+            "creative, domain-fit",
+            "new view frame",
+            "previous canvas frozen",
+            "redundant serial waits",
+        ],
     );
 
     let _ = fs::remove_dir_all(&target);

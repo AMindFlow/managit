@@ -50,6 +50,12 @@
 - **来源** Phase 2（本地对话确认）
 - **验收** 检查 `skills/managit/`、`skills/mana/`、`.github/workflows/{ci,release}.yml`、`action.yml` 与 `install/{install.sh,install.ps1}` 完整存在，`managit check` 验证 `skills/mana/SKILL.md` 指向 `../managit/SKILL.md` 相对链接有效、`sh -n install/install.sh` 通过且 `skills/project-init/` 已清理。
 
+## MG-009 前端规范按需加载
+
+- **要求** 本仓与生成项目的英文根 `AGENTS.md` 分别路由通用[工程规范](../../.agent/conventions/engineering.md)与[前端规范](../../.agent/conventions/frontend.md)。前端规范仅匹配前端、Web / GUI、界面视觉设计、布局、导航、交互或真实界面验证任务；纯后端、CLI、数据库和非 UI 库任务沿通用工程路由按需加载。前端规范覆盖视觉约束、交互可用性、客户端与服务端信任边界及真实界面验收，并以跨领域的人机交互与浏览体验哲学章节指导画布优先与按真实业务频次的空间/动作分层（高频动作留在主层级、低频动作收进按需次层级、常驻分栏适用边界）、Return-to-Origin 导航连续性，以及调动设计世界知识与参考成熟规范/标杆产品做创意推导（拒绝机械复制固定模板）与经典 HCI 法则（含 Perceived Responsiveness / Doherty Threshold 感知响应与异步过渡哲学：立即呈现新视角框架与清晰加载占位或状态反馈、不令旧画布僵死等待、避免单次交互因重复或冗余串行等待拖慢响应）。
+- **来源** 本地对话确认（内置双语模板基线补充）。
+- **验收** `zh` 与 `en` 的 `managit init` 均生成含本地化 HCI 章节的 `frontend.md`，初始化集成测试验证章节、空间/动作分层、Return-to-Origin、Perceived Responsiveness / Doherty Threshold 及其他经典 HCI / 设计参考锚点、独立工程和前端路由及生成项目的 `managit check`。三份前端文档保持语义一致、仓内中文与中文模板逐字节一致且均少于 60 行，本仓文档检查通过。
+
 ## 设计决定
 
 - **D-001 纯 Rust 标准库（零第三方 crate）**：以 `build.rs` 嵌入模板、手写轻量 CLI 解析与行内向导，保证离线编译 <2s、零供应链风险、跨平台静态二进制体积小且严格遵守 `dependency.md`。
