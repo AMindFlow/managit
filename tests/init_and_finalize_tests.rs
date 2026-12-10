@@ -76,6 +76,8 @@ fn assert_frontend_convention_and_check(
         "Gestalt",
         "Recognition over Recall",
         "Immediate Feedback",
+        "Perceived Responsiveness",
+        "Doherty Threshold",
         "Return-to-Origin",
         "Apple HIG",
         "Liquid Glass",
@@ -179,7 +181,22 @@ fn zh_builtin_one_step_init_commits_cleanly_on_main() {
         &target,
         "# 前端实现规范",
         "## 人机交互与浏览体验哲学",
-        &["高频动作", "低频或临时动作", "保留原筛选", "创意且契合业务"],
+        &[
+            "高频动作",
+            "低频或临时动作",
+            "保留原筛选",
+            "创意且契合业务",
+            "感知响应与异步过渡哲学",
+            "旧画布僵死等待",
+            "冗余串行等待",
+        ],
+    );
+    let repo_root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    assert_eq!(
+        fs::read(repo_root.join("docs/.agent/conventions/frontend.md")).unwrap(),
+        fs::read(repo_root.join("project-template/zh/docs/.agent/conventions/frontend.md"))
+            .unwrap(),
+        "repo frontend.md must remain byte-identical to project-template/zh frontend.md"
     );
 
     let _ = fs::remove_dir_all(&target);
@@ -232,6 +249,9 @@ fn en_builtin_one_step_init_commits_cleanly_on_main() {
             "low-frequency or transient actions",
             "preserving its active filters",
             "creative, domain-fit",
+            "new view frame",
+            "previous canvas frozen",
+            "redundant serial waits",
         ],
     );
 

@@ -34,6 +34,7 @@ Actively draw on your design world knowledge and distill principles from mature 
 - **Gestalt & Visual Rhythm:** Express grouping and rhythm through whitespace, proximity, alignment, and typographic hierarchy first, adding borders or dividers only where needed.
 - **Recognition over Recall:** Surface available actions and current state through scannable labels, sensible defaults, and explicit state cues to minimize memory load.
 - **Immediate Feedback:** Acknowledge actions as they occur; surface clear progress for long-running operations and report success or failure unambiguously.
+- **Perceived Responsiveness / Doherty Threshold:** When switching views, filtering, or triggering asynchronous updates, immediately present the new view frame with clear loading placeholders or status cues rather than leaving the previous canvas frozen until every asynchronous result settles; avoid stalling a single interaction behind duplicate or redundant serial waits so the interface feels responsive both without delay and under network latency.
 
 ## Interaction and Usability
 
