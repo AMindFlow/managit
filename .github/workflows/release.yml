@@ -3,11 +3,11 @@ name: Release
 on:
   push:
     tags:
-      - "v*"
+      - "v*.*.*"
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag (e.g. v0.1.0)"
+        description: "Release tag (e.g. v0.2.0)"
         required: true
 
 permissions:
@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Verify version parity
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -54,6 +56,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
       - name: Install musl tools (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
@@ -86,6 +90,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.ref }}
+          fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
@@ -106,5 +113,24 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" release-assets/* --clobber
           else
-            gh release create "$TAG" release-assets/* --title "$TAG" --generate-notes
+            gh release create "$TAG" release-assets/* --title "$TAG" --generate-notes --verify-tag
           fi
+      - name: Update floating major tag
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s\n' "$TAG" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Skipping floating major tag update for non-stable tag '$TAG'."
+            exit 0
+          fi
+          major_tag="${TAG%%.*}"
+          git fetch --tags --force origin
+          latest_in_major="$(git tag -l "${major_tag}.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+          if [ -n "$latest_in_major" ] && [ "$latest_in_major" != "$TAG" ]; then
+            echo "Skipping floating major tag '$major_tag': newer tag '$latest_in_major' already exists."
+            exit 0
+          fi
+          target_commit="$(git rev-parse "${TAG}^{commit}")"
+          git tag -f "$major_tag" "$target_commit"
+          git push --force origin "refs/tags/${major_tag}"
