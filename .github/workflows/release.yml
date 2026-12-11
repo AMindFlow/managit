@@ -88,9 +88,6 @@ jobs:
     name: Publish GitHub Release
     needs: build
     runs-on: ubuntu-latest
-    concurrency:
-      group: release-publish
-      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -128,13 +125,21 @@ jobs:
             exit 0
           fi
           major_tag="${TAG%%.*}"
-          git fetch --tags --force origin
-          old_major_oid="$(git ls-remote --tags origin "refs/tags/${major_tag}" | awk '{ print $1; exit }' || true)"
-          latest_in_major="$(git tag -l "${major_tag}.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
-          if [ -n "$latest_in_major" ] && [ "$latest_in_major" != "$TAG" ]; then
-            echo "Skipping floating major tag '$major_tag': newer tag '$latest_in_major' already exists."
-            exit 0
-          fi
-          target_commit="$(git rev-parse "${TAG}^{commit}")"
-          git tag -f "$major_tag" "$target_commit"
-          git push --force-with-lease="refs/tags/${major_tag}:${old_major_oid}" origin "refs/tags/${major_tag}"
+          for attempt in 1 2 3; do
+            ls_out="$(git ls-remote --tags origin "refs/tags/${major_tag}")"
+            old_major_oid="$(printf '%s\n' "$ls_out" | awk '{ print $1; exit }')"
+            git fetch --tags --force origin
+            latest_in_major="$(git tag -l "${major_tag}.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
+            if [ -n "$latest_in_major" ] && [ "$latest_in_major" != "$TAG" ]; then
+              echo "Skipping floating major tag '$major_tag': newer tag '$latest_in_major' already exists."
+              exit 0
+            fi
+            target_commit="$(git rev-parse "${TAG}^{commit}")"
+            git tag -f "$major_tag" "$target_commit"
+            if git push --force-with-lease="refs/tags/${major_tag}:${old_major_oid}" origin "refs/tags/${major_tag}"; then
+              exit 0
+            fi
+            echo "Concurrent update to '$major_tag' detected (attempt ${attempt}); re-evaluating..."
+          done
+          echo "Failed to update floating major tag '$major_tag' after retries." >&2
+          exit 1
