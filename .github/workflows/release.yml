@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
       - name: Verify version parity
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
@@ -57,7 +57,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
       - name: Install musl tools (Linux)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y musl-tools
@@ -88,10 +88,13 @@ jobs:
     name: Publish GitHub Release
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: release-publish
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ inputs.tag && format('refs/tags/{0}', inputs.tag) || github.ref }}
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
@@ -126,6 +129,7 @@ jobs:
           fi
           major_tag="${TAG%%.*}"
           git fetch --tags --force origin
+          old_major_oid="$(git ls-remote --tags origin "refs/tags/${major_tag}" | awk '{ print $1; exit }' || true)"
           latest_in_major="$(git tag -l "${major_tag}.*" --sort=-v:refname | grep -E '^v[0-9]+\.[0-9]+\.[0-9]+$' | head -n 1 || true)"
           if [ -n "$latest_in_major" ] && [ "$latest_in_major" != "$TAG" ]; then
             echo "Skipping floating major tag '$major_tag': newer tag '$latest_in_major' already exists."
@@ -133,4 +137,4 @@ jobs:
           fi
           target_commit="$(git rev-parse "${TAG}^{commit}")"
           git tag -f "$major_tag" "$target_commit"
-          git push --force origin "refs/tags/${major_tag}"
+          git push --force-with-lease="refs/tags/${major_tag}:${old_major_oid}" origin "refs/tags/${major_tag}"
